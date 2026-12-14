@@ -34,7 +34,7 @@ public class MainActivity extends Activity {
             v.setPadding(horizontal+left,vertical+top,horizontal+right,vertical+bottom);return i;
         });setContentView(l);return l;
     }
-    void home(){stopWork();inGame=false;LinearLayout outer=shell();boolean compact=getResources().getConfiguration().screenHeightDp<430;
+    void home(){boolean returned=inGame;stopWork();inGame=false;LinearLayout outer=shell();boolean compact=getResources().getConfiguration().screenHeightDp<430;
         LinearLayout toolbar=new LinearLayout(this);toolbar.setGravity(Gravity.CENTER_VERTICAL);outer.addView(toolbar,new LinearLayout.LayoutParams(-1,dp(44)));
         TextView brand=text("M A N C A L A",22,cream);brand.setGravity(Gravity.LEFT|Gravity.CENTER_VERTICAL);brand.setTypeface(Typeface.create("serif",Typeface.BOLD));toolbar.addView(brand,new LinearLayout.LayoutParams(0,-1,1));
         Button help=button("How to play",false);toolbar.addView(help,new LinearLayout.LayoutParams(dp(120),dp(42)));help.setOnClickListener(v->rules());
@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
         LinearLayout choices=new LinearLayout(this);choices.setGravity(Gravity.CENTER);collection.addView(choices,new LinearLayout.LayoutParams(-1,dp(48)));
         for(int i=0;i<3;i++){final int style=i;Button choice=button((boardStyle==i?"✓  ":"")+woodNames[i],boardStyle==i);choice.setTextSize(12);choice.setPadding(dp(4),0,dp(4),0);choice.setContentDescription("Select "+woodNames[i]+" board");choice.setSelected(boardStyle==i);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,dp(44),1);cp.setMargins(dp(4),0,dp(4),0);choices.addView(choice,cp);choice.setOnClickListener(v->{boardStyle=style;getPreferences(0).edit().putInt("boardStyle",style).apply();home();});}
         TextView foot=text("OFFLINE  ·  NO ADS  ·  JUST PLAY",10,muted);foot.setLetterSpacing(.12f);outer.addView(foot,new LinearLayout.LayoutParams(-1,dp(24)));
+        if(returned) FamilyPrompt.onReturn(this);
     }
     void chooseBot(){GameDialog d=new GameDialog(this,"Choose your opponent","Pick your pace.");d.choices("Easy\nA relaxed game","Expert\nA thoughtful challenge",()->startNew(0),()->startNew(1));d.show();}
     void confirm(String title,String message,String positive,Runnable action){GameDialog d=new GameDialog(this,title,"A fresh board. A new possibility.");d.message(message);d.action("Keep playing",false,null);d.action(positive,true,action);d.show();}
