@@ -1,6 +1,6 @@
 # Mancala Offline for Android
 
-Open `Mancala-Offline.apk` on an Android 6.0 or newer device to install. If Android asks, allow installation from the app used to open the APK.
+Build and open `Mancala-Offline.apk` on an Android 7.0 or newer device to install. If Android asks, allow installation from the app used to open the APK.
 
 - Fully offline native Android app; no internet permission, ads, or accounts.
 - Wooden tabletop home screen with a large board preview, Play solo, Two players, Continue game, rules, and Settings.
@@ -21,11 +21,29 @@ Open `Mancala-Offline.apk` on an Android 6.0 or newer device to install. If Andr
 - Standard Kalah, four stones per pit, captures, extra turns, and final sweep.
 - Automatically saves the current game and mode, including across rotation.
 
+## Google Play updates
+
+After the game gains focus, Google Play checks for an eligible immediate update.
+Players can dismiss the prompt for 24 hours per version. Gameplay remains
+available offline. Accepted updates resume when the game regains focus.
+
 ## Build
 
-Requires a JDK, Android SDK platform 35, and build-tools 35.0.0. Run `./build.sh`; set `ANDROID_SDK_ROOT` if the SDK is not at `~/Library/Android/sdk`.
+Install JDK 17 or 21, Android platform 36 and build-tools 36.0.0. The Gradle wrapper resolves Google Play App Update and packages Android dependencies. The first build requires network access. Set ANDROID_SDK_ROOT if the SDK is outside the default macOS location.
 
-This project uses the Android SDK directly without external dependencies or Gradle. Java source is in `app/src/main/java/com/offline/mancala`. The local signing key is generated in `build/local.keystore`; retain it to install future builds as updates. This is a locally signed APK, not a Play Store release.
+Running `./build.sh` builds Mancala-Offline.apk in the repository root. Set LOCAL_APK_OUTPUT to choose another output path. The first run creates build/local.keystore for development installs and saves a private copy under .local-signing for use after cleanup. Production bundle signing uses a separately managed upload key.
+
+For a release, provide an official bundletool all-in-one JAR (validated with 1.18.2), an existing upload keystore and a private password file. The signing key and keystore must use the same password. For each new AAB containing a fix, increment the app/build.gradle versionCode and the patch component of versionName before building. Verify both values in the signed bundle and update the release notes and ZIP filename to match.
+
+```sh
+export BUNDLETOOL_JAR=/path/to/bundletool-all.jar
+export UPLOAD_KEYSTORE=/private/path/upload.p12
+export UPLOAD_PASSWORD_FILE=/private/path/password
+export UPLOAD_ALIAS=upload
+./build.sh --bundle
+```
+
+The release build optimizes Java code with R8, embeds its matching deobfuscation map in the bundle, and copies mapping.txt to release/. The build verifies the JAR signature and runs bundletool validation before replacing release/Mancala-Offline.aab.
 
 ## Engine tests
 

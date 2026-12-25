@@ -10,6 +10,13 @@ import android.widget.*;
 import java.util.concurrent.*;
 
 public class MainActivity extends Activity {
+    private final PlayUpdatePrompt playUpdates = new PlayUpdatePrompt(this);
+
+    @Override public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        playUpdates.onFocusChanged(hasFocus);
+    }
+
     final int cream=0xfff2dfbc, muted=0xffbfa989, gold=0xffd9aa63;
     GameAudio audio;
     int boardStyle=0, pieceStyle=0;

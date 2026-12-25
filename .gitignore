@@ -11,3 +11,10 @@
 local.properties
 __pycache__/
 *.pyc
+
+.gradle/
+/app/build/
+
+*.apk
+*.aab
+/.local-signing/
