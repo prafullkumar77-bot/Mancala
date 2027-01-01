@@ -12,18 +12,17 @@ def start():
  if any(n.get('text','').casefold()=='start game' for n in ns):tap(next(n for n in ns if n.get('text','').casefold()=='start game'))
  time.sleep(.8)
 def pit(index):
- n=next(n for n in nodes() if n.get('content-desc','').startswith('Mancala board.'))
- l,t,r,b=map(int,re.findall(r'\d+',n.get('bounds')));sx=(r-l)/1000;sy=(b-t)/420;x=l+(209+116*index)*sx;y=t+295*sy
- run('shell','input','tap',str(int(x)),str(int(y)))
+ tap(next(n for n in nodes() if n.get('content-desc','').startswith(('You, pit '+str(index+1)+',','Player 1, pit '+str(index+1)+','))))
+def board_state(ns):return sorted(n.get('content-desc') for n in ns if ', pit ' in n.get('content-desc','') or ', store,' in n.get('content-desc',''))
 select('Two Players');start();pit(2);time.sleep(2.5)
 assert any('Go again' in n.get('text','') for n in nodes())
 pit(0);time.sleep(2.5)
 ns=nodes();assert any('Player 2’s turn' in n.get('text','') for n in ns)
-before=next(n.get('content-desc') for n in ns if n.get('content-desc','').startswith('Mancala board.'))
-select('‹ Home');select('Continue game')
-after=next(n.get('content-desc') for n in nodes() if n.get('content-desc','').startswith('Mancala board.'))
-assert before==after
-select('‹ Home');select('Play solo');select('Expert');start();pit(0);time.sleep(8)
+before=board_state(ns)
+select('Home');select('Continue game')
+after=board_state(nodes())
+assert len(before)==14 and before==after
+select('Home');select('Play solo');select('Expert');start();pit(0);time.sleep(8)
 assert any('Your turn' in n.get('text','') for n in nodes())
-select('‹ Home')
+select('Home')
 print('PASS: home modes, landscape board, extra turn, two-player handoff, resume, Expert animated reply.')

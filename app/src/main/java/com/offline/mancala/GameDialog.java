@@ -48,5 +48,16 @@ final class GameDialog extends Dialog {
     void choices(String first,String second,Runnable one,Runnable two){hasChoices=true;LinearLayout row=new LinearLayout(a);row.setBaselineAligned(false);row.setGravity(Gravity.CENTER_VERTICAL);body.addView(row,new LinearLayout.LayoutParams(-1,-2));choice(row,first,one);choice(row,second,two);}
     void choice(LinearLayout row,String text,Runnable action){Button b=a.button(text,false);b.setTextSize(16);android.text.SpannableString label=new android.text.SpannableString(text);int split=text.indexOf('\n');if(split>=0){label.setSpan(new android.text.style.AbsoluteSizeSpan(13,true),split+1,text.length(),0);label.setSpan(new android.text.style.StyleSpan(Typeface.NORMAL),split+1,text.length(),0);}b.setText(label);b.setPadding(a.dp(8),a.dp(8),a.dp(8),a.dp(8));b.setGravity(Gravity.CENTER);GradientDrawable d=a.bg(0xff59412b,0xff34291f,16);d.setStroke(a.dp(1),0xffa77a45);b.setBackground(d);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,a.dp(96),1);lp.setMargins(a.dp(5),0,a.dp(5),0);row.addView(b,lp);b.setOnClickListener(v->{dismiss();action.run();});}
     Button setting(String text){Button b=a.button(text,false);b.setTextSize(15);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,a.dp(48));lp.setMargins(0,0,0,a.dp(8));body.addView(b,lp);return b;}
+    @Override protected void onStart(){
+        super.onStart();
+        a.openDialogs++;
+        a.syncGame();
+    }
+    @Override protected void onStop(){
+        a.openDialogs--;
+        // A dismiss action may immediately open another dialog or start a new match.
+        a.getWindow().getDecorView().post(a::syncGame);
+        super.onStop();
+    }
     @Override public void show(){super.show();Window w=getWindow();if(w==null)return;w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);WindowManager.LayoutParams lp=w.getAttributes();lp.dimAmount=.72f;lp.gravity=Gravity.CENTER;android.util.DisplayMetrics dm=a.getResources().getDisplayMetrics();lp.width=Math.min(a.dp(560),Math.round(dm.widthPixels*.88f));lp.height=Math.min(a.dp(hasChoices?234:shortMessage?230:290),Math.round(dm.heightPixels*.86f));w.setAttributes(lp);panel.setAlpha(0);panel.setScaleX(.96f);panel.setScaleY(.96f);panel.animate().alpha(1).scaleX(1).scaleY(1).setDuration(180).start();}
 }

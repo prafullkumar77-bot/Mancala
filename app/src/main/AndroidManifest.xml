@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:theme="@android:style/Theme.Material.NoActionBar" android:label="Mancala Offline" android:allowBackup="false" android:supportsRtl="true">
+    <application android:icon="@mipmap/launcher" android:appCategory="game" android:enableOnBackInvokedCallback="true" android:theme="@android:style/Theme.Material.NoActionBar" android:label="Mancala Offline" android:allowBackup="false" android:supportsRtl="true">
         <activity android:name=".MainActivity" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|keyboardHidden" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>
