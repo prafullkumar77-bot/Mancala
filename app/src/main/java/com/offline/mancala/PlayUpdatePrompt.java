@@ -46,6 +46,7 @@ final class PlayUpdatePrompt {
             long now = System.currentTimeMillis();
             long elapsed = now - prefs.getLong("shown", 0);
             int version = info.availableVersionCode();
+            if (!interrupted && now - prefs.getLong("optionalPrompt", 0) < TimeUnit.DAYS.toMillis(1)) return;
             if (!interrupted && prefs.getInt("version", -1) == version
                     && elapsed >= 0 && elapsed < TimeUnit.DAYS.toMillis(1)) return;
             try {
